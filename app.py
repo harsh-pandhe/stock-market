@@ -2,9 +2,14 @@ import requests
 import pandas as pd
 import tkinter as tk
 from tkinter import messagebox
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Define constants
-API_KEY = "TQON2JM2Z082S1BG"
+API_KEY = os.getenv("ALPHAVANTAGE_API_KEY")
 BASE_URL = "https://www.alphavantage.co/query"
 
 # List of Indian stocks to track (symbols with exchange suffixes)
@@ -27,6 +32,8 @@ def get_stock_data(symbol, api_key):
 
 # Function to analyze stock data
 def analyze_stock_data(symbol):
+    if not API_KEY:
+        return "API key not found. Please set ALPHAVANTAGE_API_KEY in your .env file."
     data = get_stock_data(symbol, API_KEY)
     try:
         time_series = data["Time Series (Daily)"]
