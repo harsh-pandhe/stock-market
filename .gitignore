@@ -1,1 +1,5 @@
 .env
+Rust-Trading-Engine/target/
+**/target/
+*.pdb
+__pycache__/
