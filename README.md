@@ -1,72 +1,61 @@
-# Stock Market Trading Engine
+<div align="center">
 
-This project is a high-performance stock market trading engine written in Rust. It is designed to efficiently match buy and sell orders, simulating a real-world order book and matching engine for financial markets.
+# Stock Market Order Matching Engine (Rust + Python)
 
-## Features
+**High-performance limit order book & price-time priority matching engine written in Rust (`rust_decimal`), paired with Python market data utilities.**
 
-- Fast and efficient order matching engine
-- Modular code structure for easy extension
-- Written in Rust for safety and performance
-- Simulates a real-world stock market order book
+[![Rust](https://img.shields.io/badge/Rust-2021%20Edition-orange.svg)](Rust-Trading-Engine/Cargo.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Project Structure
-
-```
-stock-market/
-├── app.py                  # (Optional) Python integration or utilities
-├── README.md               # Project documentation
-└── Rust-Trading-Engine/    # Main Rust trading engine
-	 ├── Cargo.toml          # Rust project manifest
-	 ├── src/
-	 │   ├── main.rs         # Entry point for the Rust application
-	 │   └── matching_engine/
-	 │       ├── engine.rs   # Core matching engine logic
-	 │       ├── orderbook.rs # Order book implementation
-	 │       └── mod.rs      # Module declarations
-	 └── target/             # Build output (auto-generated)
-```
-
-## Getting Started
-
-### Prerequisites
-
-- [Rust](https://www.rust-lang.org/tools/install) (latest stable recommended)
-- (Optional) Python 3.x if using `app.py`
-
-### Build and Run (Rust Engine)
-
-1. Navigate to the Rust engine directory:
-	```sh
-	cd Rust-Trading-Engine
-	```
-2. Build the project:
-	```sh
-	cargo build --release
-	```
-3. Run the engine:
-	```sh
-	cargo run --release
-	```
-
-### Python Integration
-
-If `app.py` is used for integration, utilities, or scripting, ensure you have Python 3.x installed. You may need to install additional dependencies as required by your use case.
-
-## Code Overview
-
-- `main.rs`: Entry point, sets up and runs the trading engine.
-- `matching_engine/engine.rs`: Core logic for matching buy and sell orders.
-- `matching_engine/orderbook.rs`: Data structures and logic for managing the order book.
-- `matching_engine/mod.rs`: Module declarations for the matching engine.
-
-## Contributing
-
-Contributions are welcome! Please open issues or submit pull requests for improvements or bug fixes.
-
-## License
-
-This project is licensed under the MIT License. 📄 See the [LICENSE](LICENSE) file for more details.
+</div>
 
 ---
 
-*Last updated: September 30, 2025*
+## Architecture
+
+```mermaid
+flowchart TD
+    MD[Alpha Vantage Market Data - app.py] --> OB[Limit Order Book]
+    ORD[Incoming Bid / Ask Orders] --> ME[Rust Matching Engine]
+    ME <--> OB
+    ME --> FILL[Trade Execution & Fills]
+```
+
+## Order Matching Flow
+
+```mermaid
+sequenceDiagram
+    participant Trader
+    participant Engine as Rust Matching Engine
+    participant Book as Order Book (Bid/Ask Levels)
+    Trader->>Engine: Submit Limit Order (Price, Qty, Side)
+    Engine->>Book: Check Crossing Price Levels
+    alt Match Found
+        Book-->>Engine: Fill Against Best Price-Time Level
+        Engine-->>Trader: Execution Report
+    else No Immediate Match
+        Engine->>Book: Insert Resting Limit Order
+    end
+```
+
+## Project Structure
+
+- `Rust-Trading-Engine/src/matching_engine/orderbook.rs` — Price-level order book with `rust_decimal` precision
+- `Rust-Trading-Engine/src/matching_engine/engine.rs` — Order matching & fill logic
+- `app.py` — Market data integration (reads `ALPHAVANTAGE_API_KEY` from environment)
+
+## Quick Start
+
+```bash
+# Run Rust Trading Engine
+cd Rust-Trading-Engine
+cargo build --release
+cargo run
+
+# Optional Python Market Data Utility
+cp .env.example .env
+python3 app.py
+```
+
+## Contact
+- **Author:** Harsh Pandhe · [harshpandhe.com](https://harshpandhe.com) · [@harsh-pandhe](https://github.com/harsh-pandhe)
